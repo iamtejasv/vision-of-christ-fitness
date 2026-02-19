@@ -3,23 +3,17 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import React, { useEffect, useRef } from 'react';
-import { motion } from 'motion/react';
+import React, { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import {
-  ArrowUpRight,
   MapPin,
   Star,
   ChevronRight,
   Instagram,
-  Map as MapIcon,
   ShieldCheck,
-  Zap,
   ArrowRight,
-  Dumbbell,
-  Phone,
-  Mail
+  Dumbbell
 } from 'lucide-react';
 
 import {
@@ -38,11 +32,30 @@ gsap.registerPlugin(ScrollTrigger);
 // --- Components ---
 
 /**
- * Navbar component with mix-blend-difference for readability over images.
+ * Navbar component with dynamic glass effect and scroll detection.
  */
 const Navbar = () => {
+  const [isScrolled, setIsScrolled] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setIsScrolled(window.scrollY > 20);
+    };
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
   return (
-    <nav className="fixed top-0 w-full z-[100] mix-blend-difference py-8">
+    <nav
+      className="fixed top-0 w-full z-[100] transition-all duration-300 ease-in-out py-8 border-b border-white/10"
+      style={{
+        background: isScrolled ? 'rgba(0, 0, 0, 0.42)' : 'rgba(0, 0, 0, 0.35)',
+        backdropFilter: 'blur(16px) saturate(180%)',
+        WebkitBackdropFilter: 'blur(16px) saturate(180%)',
+        boxShadow: '0 8px 30px rgba(0, 0, 0, 0.25)',
+        backgroundImage: 'linear-gradient(to bottom, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0))'
+      }}
+    >
       <div className="container-wide flex justify-between items-center">
         <div className="flex items-center gap-2">
           <span className="font-serif text-2xl font-bold tracking-tighter">{BRAND_INFO.name}</span>
